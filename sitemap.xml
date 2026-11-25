@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://panditjiexpress.in/</loc>
-    <lastmod>2026-09-25</lastmod>
+    <lastmod>2026-11-25</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -214,16 +214,6 @@
     <lastmod>2026-09-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://panditjiexpress.in/best-north-indian-pandit-bangalore</loc>
-    <lastmod>2026-09-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.70</priority>
-    <image:image>
-      <image:loc>https://panditjiexpress.in/assets/images/best-north-indian-pandit-bangalore.jpg</image:loc>
-      <image:title>Best North Indian Pandit in Bangalore - Complete Guide by Pandit Ji Express</image:title>
-    </image:image>
   </url>
   <url>
     <loc>https://panditjiexpress.in/pandit-cost-bangalore</loc>
