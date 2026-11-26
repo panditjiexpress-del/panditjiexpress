@@ -130,6 +130,22 @@ if (command === 'lint') {
       console.error(`❌ Missing <h1> tag in ${base}`);
       warnings++;
     }
+    if (base === 'index.html') {
+      const EXPECTED_TITLE = 'Best Pandit in Bangalore | North Indian Vedic Purohit';
+      const EXPECTED_H1 = 'Pandit in Bangalore for North Indian Vedic Pujas';
+      if (!content.includes(`<title>${EXPECTED_TITLE}</title>`)) {
+        console.error(`❌ Locked Homepage Title Violation in index.html: Must remain "${EXPECTED_TITLE}"`);
+        warnings++;
+      }
+      if (!content.includes(`>${EXPECTED_H1}</h1>`)) {
+        console.error(`❌ Locked Homepage H1 Violation in index.html: Must remain "${EXPECTED_H1}"`);
+        warnings++;
+      }
+      if (!content.includes('Looking for the best pandit in Bangalore for a North Indian Vedic ceremony?')) {
+        console.error(`❌ Locked Homepage Opening Answer Block Violation in index.html: Missing core AEO answer pattern`);
+        warnings++;
+      }
+    }
   }
 
   if (warnings === 0) {

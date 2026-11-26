@@ -582,6 +582,55 @@ function runRegressionSuite() {
   console.log(`   ${colors.green}✔ ${totalFaqLinksScanned} Q&A internal links scanned across ${faqBlocksScanned} FAQ blocks (0 generic anchors).${colors.reset}`);
   console.log(`   ${colors.green}✔ All ${requiredQaVerified} required ceremony & booking Q&A contextual links verified with descriptive anchors.${colors.reset}\n`);
 
+
+  // ---------------------------------------------------------
+  // SUITE 10: HOMEPAGE CORE METADATA & HERO CONTENT LOCK
+  // ---------------------------------------------------------
+  console.log(`\n${colors.bold}${colors.cyan}--- SUITE 10: HOMEPAGE METADATA & HERO CONTENT LOCK ---${colors.reset}`);
+  const homeContent = fileCache.get('index.html');
+  if (!homeContent) {
+    reportError('Homepage Lock', 'index.html', 'Missing index.html in file cache');
+  } else {
+    // 1. Title Tag Lock
+    const titleMatch = homeContent.match(/<title>([\s\S]*?)<\/title>/i);
+    const homeTitle = titleMatch ? titleMatch[1].trim() : '';
+    const EXPECTED_TITLE = 'Best Pandit in Bangalore | North Indian Vedic Purohit';
+    if (homeTitle !== EXPECTED_TITLE) {
+      reportError('Homepage Lock', 'index.html', `Title tag is locked to protect Page 1 rankings for "Pandit in Bangalore". Expected: "${EXPECTED_TITLE}", Found: "${homeTitle}"`);
+    } else {
+      console.log(`   ${colors.green}✔ Homepage <title> lock verified: "${EXPECTED_TITLE}".${colors.reset}`);
+    }
+
+    // 2. H1 Heading Lock
+    const h1Match = homeContent.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i);
+    const homeH1 = h1Match ? h1Match[1].replace(/<[^>]+>/g, '').trim() : '';
+    const EXPECTED_H1 = 'Pandit in Bangalore for North Indian Vedic Pujas';
+    if (homeH1 !== EXPECTED_H1) {
+      reportError('Homepage Lock', 'index.html', `H1 heading is locked to protect Page 1 rankings for "Pandit in Bangalore". Expected: "${EXPECTED_H1}", Found: "${homeH1}"`);
+    } else {
+      console.log(`   ${colors.green}✔ Homepage <h1> lock verified: "${EXPECTED_H1}".${colors.reset}`);
+    }
+
+    // 3. Opening Answer Block Lock (AEO / Hero Direct Answer)
+    const answerBlockMatch = homeContent.match(/<div[^>]*class=["'][^"']*hero-direct-answer[^"']*["'][^>]*>([\s\S]*?)<\/div>/i);
+    if (!answerBlockMatch) {
+      reportError('Homepage Lock', 'index.html', 'Missing hero-direct-answer opening answer block');
+    } else {
+      const answerContent = answerBlockMatch[1];
+      const plainText = answerContent.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+      const EXPECTED_PREFIX = 'Looking for the best pandit in Bangalore for a North Indian Vedic ceremony?';
+      if (!plainText.startsWith(EXPECTED_PREFIX)) {
+        reportError('Homepage Lock', 'index.html', `Opening AEO answer must start with: "${EXPECTED_PREFIX}". Found: "${plainText.slice(0, 80)}..."`);
+      } else if (!plainText.includes('Pandit Ji Express helps families find a Hindi-speaking Vedic pandit for Griha Pravesh, weddings, havans, and Satyanarayan Katha')) {
+        reportError('Homepage Lock', 'index.html', 'Opening AEO answer is missing core ceremony & Hindi-speaking pandit definition');
+      } else if (!answerContent.includes('tel:+919065788789')) {
+        reportError('Homepage Lock', 'index.html', 'Opening AEO answer must preserve direct phone booking link (tel:+919065788789)');
+      } else {
+        console.log(`   ${colors.green}✔ Homepage opening AEO answer block lock verified (starts with "${EXPECTED_PREFIX}").${colors.reset}`);
+      }
+    }
+  }
+
   // ---------------------------------------------------------
   // FINAL RESULTS SUMMARY
   // ---------------------------------------------------------
