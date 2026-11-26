@@ -36,8 +36,7 @@ const REDIRECT_STUBS = new Map([
   ['pandit-rahul-shastri.html', 'https://panditjiexpress.in/pandit-shyam-sundar'],
   ['pandits.html', 'https://panditjiexpress.in/pandit-shyam-sundar'],
   ['resources.html', 'https://panditjiexpress.in/samagri'],
-  ['vastu-shanti-puja-bangalore.html', 'https://panditjiexpress.in/griha-pravesh-pooja-bangalore'],
-  ['best-north-indian-pandit-bangalore.html', 'https://panditjiexpress.in/']
+  ['vastu-shanti-puja-bangalore.html', 'https://panditjiexpress.in/griha-pravesh-pooja-bangalore']
 ]);
 
 const NON_INDEXABLE_STUBS = new Set([
