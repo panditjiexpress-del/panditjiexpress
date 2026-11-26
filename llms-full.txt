@@ -117,7 +117,21 @@ Pandit Ji Express operates across all major residential zones of Bengaluru with 
 - **Whitefield Hub:** https://panditjiexpress.in/north-indian-pandit-whitefield (Prestige Shantiniketan, Lakeside Habitat, Godrej Air, Brigade Cosmopolis, Kadugodi, Hope Farm, ITPL corridor).
 - **HSR Layout Hub:** https://panditjiexpress.in/north-indian-pandit-hsr-layout (Sectors 1 through 7, Salarpuria Serenity, Purva Fairmont, 27th Main, BDA Complex, Haralur Road).
 - **Marathahalli Hub:** https://panditjiexpress.in/north-indian-pandit-marathahalli (Outer Ring Road, Rohan Viti, Purva Riviera, SGR Dental College Road, spice market corridor).
-- **Master Regional Index:** https://panditjiexpress.in/areas-we-serve (Bellandur, Sarjapur Road, Electronic City, Koramangala, Indiranagar, Yelahanka, Hebbal, Malleshwaram, Basavanagudi, Jayanagar, Bannerghatta Road).
+- **Bellandur Hub:** https://panditjiexpress.in/north-indian-pandit-bellandur (Adarsh Palm Retreat, Sobha Dahlia, Rohan Jharoka, Green Glen Layout).
+- **Electronic City Hub:** https://panditjiexpress.in/north-indian-pandit-electronic-city (Phase 1 & 2, Neeladri Road, GM Infinite, Ajmera Infinity).
+- **Sarjapur Road Hub:** https://panditjiexpress.in/north-indian-pandit-sarjapur-road (Sobha Royal Pavilion, Assetz 63 East, Godrej Park Retreat).
+- **Koramangala Hub:** https://panditjiexpress.in/north-indian-pandit-koramangala (Blocks 1–8, Raheja Residency, National Games Village, ST Bed).
+- **Hebbal Hub:** https://panditjiexpress.in/north-indian-pandit-hebbal (Godrej Woodsman, L&T Raintree Blvd, Embassy Lake Terraces, Manyata corridor).
+- **Yelahanka Hub:** https://panditjiexpress.in/north-indian-pandit-yelahanka (Prestige Monte Carlo, Godrej Avenues, Purva Venezia, Judicial Layout).
+- **Indiranagar Hub:** https://panditjiexpress.in/north-indian-pandit-indiranagar (Bungalows, boutique apartments, 100ft Road commercial invocations).
+- **JP Nagar Hub:** https://panditjiexpress.in/north-indian-pandit-jp-nagar (Brigade Millennium, Elita Promenade, HM Tambourine, Phases 1–9).
+- **Jayanagar Hub:** https://panditjiexpress.in/north-indian-pandit-jayanagar (Blocks 1–9, Madhavan Park, Ashoka Pillar, traditional residences).
+- **Thanisandra Hub:** https://panditjiexpress.in/north-indian-pandit-thanisandra (Bhartiya City Nikoo Homes, Sobha City, Karle Zenith, 10-min Jakkur dispatch).
+- **Kalyan Nagar Hub:** https://panditjiexpress.in/north-indian-pandit-kalyan-nagar (HRBR Layout, Kammanahalli, Hennur Road, Purva Palm Beach).
+- **Malleshwaram Hub:** https://panditjiexpress.in/north-indian-pandit-malleshwaram (Brigade Gateway, Margosa Road, Salarpuria Luxuria, Rajajinagar).
+- **Bannerghatta Road Hub:** https://panditjiexpress.in/north-indian-pandit-bannerghatta-road (Prestige Notting Hill, Mantri Pinnacle, Hulimavu, Arekere).
+- **BTM Layout Hub:** https://panditjiexpress.in/north-indian-pandit-btm-layout (BTM 1st & 2nd Stage, Tavarekere, Udupi Garden, Silk Board vicinity).
+- **Master Regional Index:** https://panditjiexpress.in/areas-we-serve (Comprehensive 9-cluster Bangalore metropolitan directory).
 
 ---
 

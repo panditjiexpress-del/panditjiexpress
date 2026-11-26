@@ -99,9 +99,9 @@
           ],
           "uniqueContentRequired": true,
           "primaryKeywordIntent": "pandit in thanisandra bangalore",
-          "publishedStatus": "Planned Candidate",
-          "hasOwnUrl": false,
-          "phase": "Candidate"
+          "publishedStatus": "Live Production",
+          "hasOwnUrl": true,
+          "phase": "Phase 3 Active"
         }
       ]
     },
@@ -304,9 +304,9 @@
           ],
           "uniqueContentRequired": true,
           "primaryKeywordIntent": "pandit in jayanagar bangalore",
-          "publishedStatus": "Candidate",
-          "hasOwnUrl": false,
-          "phase": "Candidate"
+          "publishedStatus": "Live Production",
+          "hasOwnUrl": true,
+          "phase": "Phase 3 Active"
         },
         {
           "name": "JP Nagar",
@@ -323,9 +323,9 @@
           ],
           "uniqueContentRequired": true,
           "primaryKeywordIntent": "north indian pandit jp nagar",
-          "publishedStatus": "Candidate",
-          "hasOwnUrl": false,
-          "phase": "Candidate"
+          "publishedStatus": "Live Production",
+          "hasOwnUrl": true,
+          "phase": "Phase 3 Active"
         },
         {
           "name": "BTM Layout",
@@ -342,9 +342,9 @@
           ],
           "uniqueContentRequired": true,
           "primaryKeywordIntent": "pandit in btm layout",
-          "publishedStatus": "Candidate",
-          "hasOwnUrl": false,
-          "phase": "Candidate"
+          "publishedStatus": "Live Production",
+          "hasOwnUrl": true,
+          "phase": "Phase 3 Active"
         },
         {
           "name": "Banashankari",
@@ -364,6 +364,27 @@
           "publishedStatus": "Candidate",
           "hasOwnUrl": false,
           "phase": "Candidate"
+        },
+        {
+          "name": "Bannerghatta Road",
+          "slug": "bannerghatta-road",
+          "nearbyAreas": [
+            "Arekere",
+            "Hulimavu",
+            "Bilekahalli",
+            "Gottigere"
+          ],
+          "relevantServices": [
+            "Griha Pravesh",
+            "Satyanarayan Katha",
+            "Rudrabhishek",
+            "Mundan Sanskar"
+          ],
+          "uniqueContentRequired": true,
+          "primaryKeywordIntent": "north indian pandit in bannerghatta road",
+          "publishedStatus": "Live Production",
+          "hasOwnUrl": true,
+          "phase": "Phase 3 Active"
         }
       ]
     },
@@ -434,9 +455,9 @@
           ],
           "uniqueContentRequired": true,
           "primaryKeywordIntent": "pandit in kalyan nagar bangalore",
-          "publishedStatus": "Candidate",
-          "hasOwnUrl": false,
-          "phase": "Candidate"
+          "publishedStatus": "Live Production",
+          "hasOwnUrl": true,
+          "phase": "Phase 3 Active"
         },
         {
           "name": "Hennur",
@@ -498,9 +519,9 @@
           ],
           "uniqueContentRequired": true,
           "primaryKeywordIntent": "pandit in malleshwaram bangalore",
-          "publishedStatus": "Candidate",
-          "hasOwnUrl": false,
-          "phase": "Candidate"
+          "publishedStatus": "Live Production",
+          "hasOwnUrl": true,
+          "phase": "Phase 3 Active"
         },
         {
           "name": "RR Nagar",
