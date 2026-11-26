@@ -133,6 +133,8 @@ if (command === 'lint') {
     if (base === 'index.html') {
       const EXPECTED_TITLE = 'Best Pandit in Bangalore | North Indian Vedic Purohit';
       const EXPECTED_H1 = 'Pandit in Bangalore for North Indian Vedic Pujas';
+      const EXPECTED_CANONICAL = 'https://panditjiexpress.in/';
+
       if (!content.includes(`<title>${EXPECTED_TITLE}</title>`)) {
         console.error(`❌ Locked Homepage Title Violation in index.html: Must remain "${EXPECTED_TITLE}"`);
         warnings++;
@@ -144,6 +146,27 @@ if (command === 'lint') {
       if (!content.includes('Looking for the best pandit in Bangalore for a North Indian Vedic ceremony?')) {
         console.error(`❌ Locked Homepage Opening Answer Block Violation in index.html: Missing core AEO answer pattern`);
         warnings++;
+      }
+
+      // Homepage Canonical URL lock
+      const canonMatch = content.match(/<link[^>]+rel=["']canonical["'][^>]+href=["']([^"']+)["']/i) ||
+                         content.match(/<link[^>]+href=["']([^"']+)["'][^>]+rel=["']canonical["']/i);
+      if (!canonMatch || canonMatch[1].trim() !== EXPECTED_CANONICAL) {
+        console.error(`❌ Locked Homepage Canonical Violation in index.html: Must remain "${EXPECTED_CANONICAL}"`);
+        warnings++;
+      }
+
+      // Homepage Robots Meta lock
+      const robotsMatch = content.match(/<meta[^>]+name=["']robots["'][^>]+content=["']([^"']+)["']/i);
+      if (!robotsMatch) {
+        console.error(`❌ Locked Homepage Meta Robots Violation: Missing <meta name="robots"> in index.html`);
+        warnings++;
+      } else {
+        const robotsVal = robotsMatch[1].toLowerCase();
+        if (!robotsVal.includes('index') || !robotsVal.includes('follow') || robotsVal.includes('noindex') || robotsVal.includes('nofollow')) {
+          console.error(`❌ Locked Homepage Meta Robots Violation: Must allow index and follow without blocking directives (found: "${robotsMatch[1]}")`);
+          warnings++;
+        }
       }
     }
   }
@@ -186,6 +209,13 @@ if (command === 'build') {
   }
 
   console.log(`Found ${sitemapUrls.length} canonical URLs declared in sitemap.xml.`);
+
+  // Verify homepage entry in sitemap
+  const homeMatches = sitemapUrls.filter(u => u === 'https://panditjiexpress.in/' || u === 'https://panditjiexpress.in');
+  if (homeMatches.length !== 1 || homeMatches[0] !== 'https://panditjiexpress.in/') {
+    console.error(`❌ Sitemap Homepage Lock Violation: Expected exactly 1 "https://panditjiexpress.in/", found: ${JSON.stringify(homeMatches)}`);
+    process.exit(1);
+  }
 
   // Verify every sitemap URL corresponds to a local file
   let missing = 0;

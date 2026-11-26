@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://panditjiexpress.in/</loc>
-    <lastmod>2026-09-25</lastmod>
+    <lastmod>2026-11-26</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -169,7 +169,7 @@
   </url>
   <url>
     <loc>https://panditjiexpress.in/areas-we-serve</loc>
-    <lastmod>2026-09-25</lastmod>
+    <lastmod>2026-11-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.92</priority>
   </url>
@@ -217,7 +217,7 @@
   </url>
   <url>
     <loc>https://panditjiexpress.in/best-north-indian-pandit-bangalore</loc>
-    <lastmod>2026-09-25</lastmod>
+    <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
     <image:image>
@@ -307,7 +307,7 @@
   </url>
   <url>
     <loc>https://panditjiexpress.in/north-indian-wedding-rituals-bangalore</loc>
-    <lastmod>2026-09-25</lastmod>
+    <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -347,7 +347,7 @@
   </url>
   <url>
     <loc>https://panditjiexpress.in/north-indian-pandit-ji-in-bangalore</loc>
-    <lastmod>2026-09-30</lastmod>
+    <lastmod>2026-11-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -367,7 +367,7 @@
   </url>
   <url>
     <loc>https://panditjiexpress.in/griha-pravesh-muhurat-bangalore</loc>
-    <lastmod>2026-09-30</lastmod>
+    <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
     <image:image>
@@ -431,6 +431,7 @@
   </url>
   <url>
     <loc>https://panditjiexpress.in/north-indian-pandit-indiranagar</loc>
+    <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
   </url>

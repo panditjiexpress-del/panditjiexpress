@@ -584,9 +584,9 @@ function runRegressionSuite() {
 
 
   // ---------------------------------------------------------
-  // SUITE 10: HOMEPAGE CORE METADATA & HERO CONTENT LOCK
+  // SUITE 10: HOMEPAGE METADATA, HERO CONTENT & INDEXING SIGNALS LOCK
   // ---------------------------------------------------------
-  console.log(`\n${colors.bold}${colors.cyan}--- SUITE 10: HOMEPAGE METADATA & HERO CONTENT LOCK ---${colors.reset}`);
+  console.log(`\n${colors.bold}${colors.cyan}--- SUITE 10: HOMEPAGE METADATA, HERO CONTENT & INDEXING SIGNALS LOCK ---${colors.reset}`);
   const homeContent = fileCache.get('index.html');
   if (!homeContent) {
     reportError('Homepage Lock', 'index.html', 'Missing index.html in file cache');
@@ -627,6 +627,109 @@ function runRegressionSuite() {
         reportError('Homepage Lock', 'index.html', 'Opening AEO answer must preserve direct phone booking link (tel:+919065788789)');
       } else {
         console.log(`   ${colors.green}✔ Homepage opening AEO answer block lock verified (starts with "${EXPECTED_PREFIX}").${colors.reset}`);
+      }
+    }
+
+    // 4. Canonical URL Lock
+    const EXPECTED_CANONICAL = 'https://panditjiexpress.in/';
+    const canonAllMatches = homeContent.match(/<link[^>]+rel=["']canonical["'][^>]*>|<link[^>]+href=["'][^"']+["'][^>]+rel=["']canonical["'][^>]*>/gi) || [];
+    if (canonAllMatches.length === 0) {
+      reportError('Homepage Indexing Lock', 'index.html', 'Missing <link rel="canonical"> tag on homepage');
+    } else if (canonAllMatches.length > 1) {
+      reportError('Homepage Indexing Lock', 'index.html', `Multiple canonical tags found on homepage (${canonAllMatches.length}). Only exactly 1 is allowed`);
+    } else {
+      const canonTag = canonAllMatches[0];
+      const hrefMatch = canonTag.match(/href=["']([^"']+)["']/i);
+      const canonHref = hrefMatch ? hrefMatch[1].trim() : '';
+      if (canonHref !== EXPECTED_CANONICAL) {
+        reportError('Homepage Indexing Lock', 'index.html', `Homepage canonical URL is locked to "${EXPECTED_CANONICAL}". Found: "${canonHref}"`);
+      } else {
+        console.log(`   ${colors.green}✔ Homepage canonical URL lock verified: "${EXPECTED_CANONICAL}".${colors.reset}`);
+      }
+    }
+
+    // 5. Meta Robots Directives Lock
+    const robotsAllMatches = homeContent.match(/<meta[^>]+name=["']robots["'][^>]*>/gi) || [];
+    if (robotsAllMatches.length === 0) {
+      reportError('Homepage Indexing Lock', 'index.html', 'Missing <meta name="robots"> tag on homepage');
+    } else if (robotsAllMatches.length > 1) {
+      reportError('Homepage Indexing Lock', 'index.html', `Multiple meta robots tags found on homepage (${robotsAllMatches.length})`);
+    } else {
+      const contentMatch = robotsAllMatches[0].match(/content=["']([^"']+)["']/i);
+      const robotsContent = contentMatch ? contentMatch[1].toLowerCase() : '';
+      if (!robotsContent.includes('index') || !robotsContent.includes('follow')) {
+        reportError('Homepage Indexing Lock', 'index.html', `Homepage meta robots must specify "index, follow". Found: "${robotsContent}"`);
+      } else if (robotsContent.includes('noindex') || robotsContent.includes('nofollow') || robotsContent.includes('none')) {
+        reportError('Homepage Indexing Lock', 'index.html', `Homepage meta robots contains blocking directive (noindex/nofollow/none): "${robotsContent}"`);
+      } else if (!robotsContent.includes('max-image-preview:large')) {
+        reportWarn('Homepage Indexing Lock', 'index.html', `Homepage meta robots missing "max-image-preview:large" snippet directive: "${robotsContent}"`);
+      } else {
+        console.log(`   ${colors.green}✔ Homepage meta robots lock verified: index, follow, snippet previews enabled.${colors.reset}`);
+      }
+    }
+
+    // 6. Root robots.txt Crawlability Lock
+    const robotsTxtPath = path.join(ROOT_DIR, 'robots.txt');
+    if (!fs.existsSync(robotsTxtPath)) {
+      reportError('Homepage Indexing Lock', 'robots.txt', 'Root robots.txt is missing');
+    } else {
+      const robotsTxt = fs.readFileSync(robotsTxtPath, 'utf8');
+      if (!/User-agent:\s*\*\s*[\r\n]+Allow:\s*\//i.test(robotsTxt)) {
+        reportError('Homepage Indexing Lock', 'robots.txt', 'robots.txt must allow root "/" for User-agent: *');
+      }
+      if (/User-agent:\s*\*[\s\S]*?Disallow:\s*\/\s*[\r\n]/i.test(robotsTxt)) {
+        reportError('Homepage Indexing Lock', 'robots.txt', 'robots.txt disallows root "/" for User-agent: *');
+      }
+      if (/User-agent:\s*Googlebot[\s\S]*?Disallow:\s*\/\s*[\r\n]/i.test(robotsTxt)) {
+        reportError('Homepage Indexing Lock', 'robots.txt', 'robots.txt disallows root "/" for Googlebot');
+      }
+      if (!/Sitemap:\s*https:\/\/panditjiexpress\.in\/sitemap\.xml/i.test(robotsTxt)) {
+        reportError('Homepage Indexing Lock', 'robots.txt', 'robots.txt must declare "Sitemap: https://panditjiexpress.in/sitemap.xml"');
+      }
+      console.log(`   ${colors.green}✔ Root robots.txt crawlability lock verified (Allow: /, Googlebot allowed, sitemap referenced).${colors.reset}`);
+    }
+
+    // 7. Sitemap.xml Homepage Declaration Lock
+    const sitemapXmlPath = path.join(ROOT_DIR, 'sitemap.xml');
+    if (!fs.existsSync(sitemapXmlPath)) {
+      reportError('Homepage Indexing Lock', 'sitemap.xml', 'sitemap.xml is missing');
+    } else {
+      const sitemapRaw = fs.readFileSync(sitemapXmlPath, 'utf8');
+      const homeLocRegex = /<url>[\s\S]*?<loc>\s*(https:\/\/panditjiexpress\.in\/)\s*<\/loc>[\s\S]*?<\/url>/gi;
+      const homeMatches = [...sitemapRaw.matchAll(homeLocRegex)];
+      if (homeMatches.length === 0) {
+        reportError('Homepage Indexing Lock', 'sitemap.xml', 'Missing exact homepage entry <loc>https://panditjiexpress.in/</loc>');
+      } else if (homeMatches.length > 1) {
+        reportError('Homepage Indexing Lock', 'sitemap.xml', `Duplicate homepage entries in sitemap.xml (${homeMatches.length} found)`);
+      } else {
+        const homeBlock = homeMatches[0][0];
+        const prioMatch = homeBlock.match(/<priority>\s*([\d.]+)\s*<\/priority>/i);
+        const prio = prioMatch ? parseFloat(prioMatch[1]) : 0;
+        if (prio !== 1.0) {
+          reportError('Homepage Indexing Lock', 'sitemap.xml', `Homepage sitemap priority must remain 1.0. Found: "${prioMatch ? prioMatch[1] : 'none'}"`);
+        }
+        const lastmodMatch = homeBlock.match(/<lastmod>\s*(\d{4}-\d{2}-\d{2})\s*<\/lastmod>/i);
+        if (!lastmodMatch) {
+          reportError('Homepage Indexing Lock', 'sitemap.xml', 'Homepage sitemap entry missing valid <lastmod> in YYYY-MM-DD format');
+        } else {
+          console.log(`   ${colors.green}✔ Homepage sitemap.xml lock verified: exact <loc>https://panditjiexpress.in/</loc>, priority 1.0, lastmod ${lastmodMatch[1]}.${colors.reset}`);
+        }
+      }
+
+      // Prohibit incorrect homepage variants in sitemap
+      if (sitemapRaw.includes('https://panditjiexpress.in/index.html') || sitemapRaw.includes('<loc>https://panditjiexpress.in</loc>')) {
+        reportError('Homepage Indexing Lock', 'sitemap.xml', 'Sitemap contains invalid homepage variant (e.g. /index.html or unslashed apex)');
+      }
+    }
+
+    // 8. Edge Header Integrity Lock (_headers)
+    const headersPath = path.join(ROOT_DIR, '_headers');
+    if (fs.existsSync(headersPath)) {
+      const headersContent = fs.readFileSync(headersPath, 'utf8');
+      if (/X-Robots-Tag:[^\r\n]*noindex/i.test(headersContent)) {
+        reportError('Homepage Indexing Lock', '_headers', '_headers file sets X-Robots-Tag: noindex which would block indexing');
+      } else {
+        console.log(`   ${colors.green}✔ Edge _headers verified: 0 conflicting X-Robots-Tag directives.${colors.reset}`);
       }
     }
   }
