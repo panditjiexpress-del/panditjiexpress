@@ -1,33 +1,18 @@
-# Master Robots Policy - 100% Crawlable & Indexable (Pandit Ji Express)
+# Master Robots Policy - Pandit Ji Express
+# All public pages are crawlable. Internal docs, templates and config files are excluded.
 User-agent: *
 Allow: /
-
-# Search Engine Crawlers
-User-agent: Googlebot
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-# AI Search & Generative Engine Crawlers
-User-agent: OAI-SearchBot
-Allow: /
-
-User-agent: GPTBot
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
-User-agent: ClaudeBot
-Allow: /
-
-User-agent: Applebot
-Allow: /
-
-# Internal system paths protection
+Disallow: /*.md$
+Disallow: /admin
+Disallow: /SEO-BLOG-TEMPLATE
+Disallow: /wrangler.toml
+Disallow: /package.json
+Disallow: /package-lock.json
 Disallow: /scratch/
 Disallow: /.system_generated/
+
+# Named search and AI crawlers follow the same rules as above.
+# (A named group would override the * group, so they are intentionally not split out.)
 
 # Master XML Sitemap
 Sitemap: https://panditjiexpress.in/sitemap.xml
@@ -35,4 +20,3 @@ Sitemap: https://panditjiexpress.in/sitemap.xml
 # AI Agent Guidance & LLM Reference
 # LLMs-Text: https://panditjiexpress.in/llms.txt
 # Agent-Instructions: https://panditjiexpress.in/agent-instructions.txt
-
