@@ -594,7 +594,7 @@ function runRegressionSuite() {
     // 1. Title Tag Lock
     const titleMatch = homeContent.match(/<title>([\s\S]*?)<\/title>/i);
     const homeTitle = titleMatch ? titleMatch[1].trim() : '';
-    const EXPECTED_TITLE = 'Best Pandit in Bangalore | North Indian Vedic Purohit';
+    const EXPECTED_TITLE = 'North Indian Pandit in Bangalore | Book Verified Hindi Purohits';
     if (homeTitle !== EXPECTED_TITLE) {
       reportError('Homepage Lock', 'index.html', `Title tag is locked to protect Page 1 rankings for "Pandit in Bangalore". Expected: "${EXPECTED_TITLE}", Found: "${homeTitle}"`);
     } else {

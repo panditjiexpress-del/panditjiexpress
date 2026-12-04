@@ -131,7 +131,7 @@ if (command === 'lint') {
       warnings++;
     }
     if (base === 'index.html') {
-      const EXPECTED_TITLE = 'Best Pandit in Bangalore | North Indian Vedic Purohit';
+      const EXPECTED_TITLE = 'North Indian Pandit in Bangalore | Book Verified Hindi Purohits';
       const EXPECTED_H1 = 'Pandit in Bangalore for North Indian Vedic Pujas';
       const EXPECTED_CANONICAL = 'https://panditjiexpress.in/';
 
